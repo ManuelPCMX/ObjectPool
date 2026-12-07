@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="1100" viewBox="0 0 1100 1100">
+  <!-- Diagrama de secuencia UML del patrón Object Pool: Los espíritus del gremio de magos -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI','Segoe UI Emoji',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .pn{font-size:14.5px;font-weight:700;fill:#fff;text-anchor:middle}
+      .pe{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .msg{font-family:Consolas,'Courier New',monospace;font-size:13.5px;fill:#1f2937;text-anchor:middle}
+      .ret{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#6B7280;text-anchor:middle;font-style:italic}
+      .num{font-size:12px;font-weight:700;fill:#fff;text-anchor:middle}
+      .nota{font-size:13px;fill:#78350F}
+      .marco{font-size:13px;font-weight:700;fill:#1E3A8A}
+    </style>
+    <marker id="llamada" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M1,2 L19,10 L1,18 Z" fill="#1f2937"/></marker>
+    <marker id="retorno" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#6B7280" stroke-width="2.2"/></marker>
+    <marker id="crear" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#1f2937" stroke-width="2.2"/></marker>
+    <marker id="error" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="11" markerHeight="11" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#B91C1C" stroke-width="2.2"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000" flood-opacity=".15"/></filter>
+  </defs>
+  <rect width="1100" height="1100" fill="#F5F9FF"/>
+  <rect width="1100" height="84" fill="#1D4ED8"/>
+  <text x="36" y="44" class="h1">👻 Object Pool · Diagrama de secuencia</text>
+  <text x="38" y="70" class="h2">Flujo: adquisición (se crea el recurso), agotamiento, devolución y reutilización del mismo objeto</text>
+  <g stroke="#9CA3AF" stroke-width="1.6" stroke-dasharray="6 6">
+    <line x1="140" y1="164" x2="140" y2="990"/>
+    <line x1="520" y1="164" x2="520" y2="990"/>
+    <line x1="920" y1="288" x2="920" y2="990"/>
+  </g>
+  <rect x="40" y="514" width="760" height="144" rx="4" fill="none" stroke="#1D4ED8" stroke-width="1.6"/>
+  <path d="M40 514 H227.6 V528 L215.6 540 H40 Z" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.6"/>
+  <text x="50" y="532" class="marco">alt [reserva agotada]</text>
+  <rect x="30" y="100" width="220" height="64" rx="12" fill="#6B7280" filter="url(#sombra)"/>
+  <text x="140" y="124" class="pe">🧙 cliente (los magos)</text><text x="140" y="148" class="pn">: DemostracionReserva</text>
+  <rect x="395" y="100" width="250" height="64" rx="12" fill="#1D4ED8" filter="url(#sombra)"/>
+  <text x="520" y="124" class="pe">🏛️ reserva (capacidad 2)</text><text x="520" y="148" class="pn">reserva : ReservaDeEspiritus</text>
+  <rect x="795" y="240" width="250" height="48" rx="12" fill="#0891B2" filter="url(#sombra)"/>
+  <text x="920" y="259" class="pe">👻 recurso reutilizable</text><text x="920" y="278" class="pn">espiritu1 : EspirituGuardian</text>
+  <rect x="512" y="198" width="16" height="186" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="512" y="566" width="16" height="68" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="512" y="710" width="16" height="62" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+  <rect x="512" y="832" width="16" height="124" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="1.5"/>
+  <line x1="148" y1="202" x2="510" y2="202" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="190" r="11" fill="#1D4ED8"/><text x="170" y="194" class="num">1</text>
+  <text x="343" y="192" class="msg">adquirir("Aldric")</text>
+  <line x1="528" y1="264" x2="793" y2="264" stroke="#1D4ED8" stroke-width="2.6" stroke-dasharray="7 5" marker-end="url(#crear)"/>
+  <circle cx="550" cy="252" r="11" fill="#1D4ED8"/><text x="550" y="256" class="num">2</text>
+  <text x="674.5" y="254" class="msg" style="fill:#1E3A8A;font-weight:700;">«create»</text>
+  <text x="674.5" y="281" class="ret" style="font-size:12px;">ritual (costoso)</text>
+  <line x1="528" y1="326" x2="910" y2="326" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="550" cy="314" r="11" fill="#1D4ED8"/><text x="550" y="318" class="num">3</text>
+  <text x="733" y="316" class="msg">asignarA("Aldric")</text>
+  <line x1="512" y1="378" x2="150" y2="378" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="490" cy="366" r="11" fill="#1D4ED8"/><text x="490" y="370" class="num">4</text>
+  <text x="317" y="368" class="ret">espiritu1</text>
+  <line x1="148" y1="430" x2="910" y2="430" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="418" r="11" fill="#1D4ED8"/><text x="170" y="422" class="num">5</text>
+  <text x="353" y="420" class="msg">proteger("Sir Arturo")</text>
+  <text x="520" y="474" class="ret" style="font-size:12.5px;fill:#1E3A8A;">Morwen adquiere el Espíritu #2 del mismo modo: los 2 espíritus quedan prestados</text>
+  <line x1="148" y1="570" x2="510" y2="570" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="558" r="11" fill="#1D4ED8"/><text x="170" y="562" class="num">6</text>
+  <text x="343" y="560" class="msg">adquirir("Thalia")</text>
+  <line x1="512" y1="628" x2="150" y2="628" stroke="#B91C1C" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#error)"/>
+  <circle cx="490" cy="616" r="11" fill="#1D4ED8"/><text x="490" y="620" class="num">7</text>
+  <text x="317" y="618" class="ret" style="fill:#B91C1C;font-weight:700;">ReservaAgotadaException</text>
+  <text x="317" y="645" class="ret" style="font-size:12px;fill:#B91C1C;">fallo inmediato: no espera ni crea más</text>
+  <line x1="148" y1="714" x2="510" y2="714" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="702" r="11" fill="#1D4ED8"/><text x="170" y="706" class="num">8</text>
+  <text x="343" y="704" class="msg">devolver(espiritu1)</text>
+  <line x1="528" y1="766" x2="910" y2="766" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="550" cy="754" r="11" fill="#1D4ED8"/><text x="550" y="758" class="num">9</text>
+  <text x="733" y="756" class="msg">liberar()</text>
+  <text x="733" y="783" class="ret" style="font-size:12px;">se limpia su estado</text>
+  <line x1="148" y1="836" x2="510" y2="836" stroke="#1f2937" stroke-width="2" marker-end="url(#llamada)"/>
+  <circle cx="170" cy="824" r="11" fill="#1D4ED8"/><text x="170" y="828" class="num">10</text>
+  <text x="343" y="826" class="msg">adquirir("Thalia")</text>
+  <line x1="528" y1="888" x2="910" y2="888" stroke="#1D4ED8" stroke-width="2.6" marker-end="url(#llamada)"/>
+  <circle cx="550" cy="876" r="11" fill="#1D4ED8"/><text x="550" y="880" class="num">11</text>
+  <text x="733" y="878" class="msg" style="fill:#1E3A8A;font-weight:700;">asignarA("Thalia")</text>
+  <text x="733" y="905" class="ret" style="font-size:12px;">reutilizado: no hay «create»</text>
+  <line x1="512" y1="950" x2="150" y2="950" stroke="#6B7280" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#retorno)"/>
+  <circle cx="490" cy="938" r="11" fill="#1D4ED8"/><text x="490" y="942" class="num">12</text>
+  <text x="317" y="940" class="ret">espiritu1 (el mismo objeto)</text>
+  <path d="M40 1006 H1040 L1056 1022 V1070 H40 Z" fill="#FEF3C7" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="56" y="1030" class="nota">♻️ Se atendieron <tspan font-weight="700">3 préstamos</tspan> con solo <tspan font-weight="700">2 espíritus invocados</tspan>: el tercero reutilizó el objeto que devolvió Aldric.</text>
+  <text x="56" y="1054" class="nota">🔒 Todos los métodos de la reserva son <tspan font-weight="700">synchronized</tspan>: un espíritu prestado no se entrega a otro mago hasta que se devuelve.</text>
+</svg>

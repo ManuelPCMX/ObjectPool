@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="650" viewBox="0 0 1400 650">
+  <!-- Diagrama de clases UML del patrón Object Pool (Los espíritus del gremio de magos) -->
+  <defs>
+    <style>
+      text{font-family:'Segoe UI','Segoe UI Emoji',Arial,Helvetica,sans-serif}
+      .h1{font-size:28px;font-weight:700;fill:#fff}
+      .h2{font-size:15px;fill:#fff;opacity:.92}
+      .ley{font-size:12px;fill:#fff;opacity:.9;text-anchor:end}
+      .nom{font-size:16px;font-weight:700;fill:#fff;text-anchor:middle}
+      .est{font-size:12px;font-style:italic;fill:#fff;text-anchor:middle}
+      .m{font-family:Consolas,'Courier New',monospace;font-size:13px;fill:#1f2937}
+      .b{font-weight:700}
+      .etq{font-size:12.5px;font-weight:600;fill:#374151}
+      .ct{font-size:16px;font-weight:700;fill:#1f2937}
+      .cx{font-size:13px;fill:#4b5563}
+      .ico{font-size:30px;text-anchor:middle}
+    </style>
+    <marker id="realizacion" viewBox="0 0 20 20" refX="19" refY="10" markerWidth="16" markerHeight="16" orient="auto"><path d="M1,1 L19,10 L1,19 Z" fill="#fff" stroke="#374151" stroke-width="1.6"/></marker>
+    <marker id="flecha" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#374151" stroke-width="2.2"/></marker>
+    <marker id="flechaCrea" viewBox="0 0 20 20" refX="18" refY="10" markerWidth="12" markerHeight="12" orient="auto"><path d="M2,2 L18,10 L2,18" fill="none" stroke="#B45309" stroke-width="2.2"/></marker>
+    <filter id="sombra" x="-10%" y="-10%" width="130%" height="140%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".14"/></filter>
+  </defs>
+  <rect width="1400" height="650" fill="#F5F9FF"/>
+  <rect width="1400" height="84" fill="#1D4ED8"/>
+  <text x="36" y="44" class="h1">👻 Object Pool · Diagrama de clases</text>
+  <text x="38" y="70" class="h2">Caso de uso: invocar espíritus guardianes (se prestan, se devuelven y se reutilizan; capacidad máxima fija)</text>
+  <text x="1370" y="34" class="ley">−  privado   +  público   ~  paquete   subrayado = static</text>
+  <text x="1370" y="52" class="ley">┄▷ realización   ┄&gt; dependencia «create»/«usa»</text>
+  <text x="1370" y="70" class="ley">──&gt; asociación (campo)</text>
+  <path d="M330 182 L420 182" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  <path d="M270 140 L270 112 L1200 112 L1200 140" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  <path d="M940 217.5 L1030 217.5" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#flecha)"/>
+  <path d="M940 357 L1030 357" fill="none" stroke="#B45309" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flechaCrea)"/>
+  <path d="M420 381.8 L330 381.8" fill="none" stroke="#374151" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#flecha)"/>
+  <g transform="translate(30 140)" filter="url(#sombra)">
+    <rect width="300" height="84" rx="10" fill="#fff" stroke="#6B7280" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H290 a10 10 0 0 1 10 10 V46 Z" fill="#6B7280"/>
+    <text x="150" y="19" class="est">«cliente» · los magos 🧙</text>
+    <text x="150" y="38" class="nom">DemostracionReserva</text>
+    <text x="14" y="70" class="m" text-decoration="underline">+ ejecutar(): void</text>
+  </g>
+  <g transform="translate(30 340)" filter="url(#sombra)">
+    <rect width="300" height="84" rx="10" fill="#fff" stroke="#B91C1C" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H290 a10 10 0 0 1 10 10 V46 Z" fill="#B91C1C"/>
+    <text x="150" y="19" class="est">«excepción» · agotamiento ⛔</text>
+    <text x="150" y="38" class="nom">ReservaAgotadaException</text>
+    <text x="14" y="70" class="m">+ obtenerCapacidadMaxima(): int</text>
+  </g>
+  <g transform="translate(420 140)" filter="url(#sombra)">
+    <rect width="520" height="310" rx="10" fill="#fff" stroke="#1D4ED8" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H510 a10 10 0 0 1 10 10 V46 Z" fill="#1D4ED8"/>
+    <text x="260" y="19" class="est">«reserva» (pool) 🏛️</text>
+    <text x="260" y="38" class="nom">ReservaDeEspiritus</text>
+    <text x="14" y="68" class="m">− capacidadMaxima: int</text>
+    <text x="14" y="88" class="m">− libres: Deque&lt;EspirituGuardian&gt;</text>
+    <text x="14" y="108" class="m">− prestados: Set&lt;EspirituGuardian&gt;</text>
+    <text x="14" y="128" class="m">− creados: int</text>
+    <line x1="0" y1="140" x2="520" y2="140" stroke="#1D4ED8" stroke-width="1.5"/>
+    <text x="14" y="164" class="m">+ ReservaDeEspiritus(capacidadMaxima: int)</text>
+    <rect x="6" y="170" width="508" height="22" rx="5" fill="#DBEAFE"/>
+    <text x="14" y="186" class="m b" style="fill:#1E3A8A">+ adquirir(invocador: String): EspirituGuardian</text>
+    <rect x="6" y="192" width="508" height="22" rx="5" fill="#DBEAFE"/>
+    <text x="14" y="208" class="m b" style="fill:#1E3A8A">+ intentarAdquirir(invocador): Optional&lt;EspirituGuardian&gt;</text>
+    <rect x="6" y="214" width="508" height="22" rx="5" fill="#DBEAFE"/>
+    <text x="14" y="230" class="m b" style="fill:#1E3A8A">+ devolver(espiritu: EspirituGuardian): void</text>
+    <text x="14" y="252" class="m">+ obtenerDisponibles(): int</text>
+    <text x="14" y="274" class="m">+ obtenerCreados(): int</text>
+    <text x="14" y="296" class="m">+ describirEstado(): String</text>
+  </g>
+  <g transform="translate(1030 140)" filter="url(#sombra)">
+    <rect width="340" height="266" rx="10" fill="#fff" stroke="#0891B2" stroke-width="2.5"/>
+    <path d="M0 46 V10 a10 10 0 0 1 10 -10 H330 a10 10 0 0 1 10 10 V46 Z" fill="#0891B2"/>
+    <text x="170" y="19" class="est">«recurso reutilizable» 👻</text>
+    <text x="170" y="38" class="nom">EspirituGuardian</text>
+    <text x="14" y="68" class="m">− numero: int</text>
+    <text x="14" y="88" class="m">− invocador: String</text>
+    <text x="14" y="108" class="m">− vecesPrestado: int</text>
+    <text x="14" y="128" class="m">− escudosActivos: int</text>
+    <line x1="0" y1="140" x2="340" y2="140" stroke="#0891B2" stroke-width="1.5"/>
+    <text x="14" y="164" class="m">~ EspirituGuardian(numero: int)</text>
+    <text x="14" y="186" class="m">~ asignarA(invocador: String): void</text>
+    <text x="14" y="208" class="m">~ liberar(): void</text>
+    <text x="14" y="230" class="m">+ proteger(aliado: String): String</text>
+    <text x="14" y="252" class="m">+ estaEnUso(): boolean</text>
+  </g>
+  <text x="375" y="174" class="etq" text-anchor="middle">«usa»</text>
+  <text x="720" y="105" class="etq" text-anchor="middle">«usa» proteger() mientras lo tiene prestado</text>
+  <text x="982" y="204.5" class="etq" text-anchor="middle">0..capacidad</text>
+  <text x="985" y="349" class="etq" text-anchor="middle" style="fill:#92400E">«create»</text>
+  <text x="375" y="373.8" class="etq" text-anchor="middle">«lanza»</text>
+  <g transform="translate(30 510)"><rect width="430" height="110" rx="14" fill="#fff" stroke="#93C5FD" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#DBEAFE"/><text x="44" y="65" class="ico">♻️</text><text x="86" y="46" class="ct">Adquirir y devolver</text><text x="86" y="68" class="cx">El recurso se presta en exclusiva y al</text><text x="86" y="86" class="cx">devolverse queda listo para reutilizar.</text></g>
+  <g transform="translate(485 510)"><rect width="430" height="110" rx="14" fill="#fff" stroke="#93C5FD" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#DBEAFE"/><text x="44" y="65" class="ico">🚧</text><text x="86" y="46" class="ct">Capacidad máxima</text><text x="86" y="68" class="cx">Se crean bajo demanda y nunca más de</text><text x="86" y="86" class="cx">capacidadMaxima espíritus.</text></g>
+  <g transform="translate(940 510)"><rect width="430" height="110" rx="14" fill="#fff" stroke="#93C5FD" stroke-width="2"/><circle cx="44" cy="54" r="28" fill="#DBEAFE"/><text x="44" y="65" class="ico">⛔</text><text x="86" y="46" class="ct">Política de agotamiento</text><text x="86" y="68" class="cx">Fallo inmediato: ReservaAgotadaException</text><text x="86" y="86" class="cx">o un Optional vacío. No espera ni crece.</text></g>
+</svg>

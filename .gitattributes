@@ -1,0 +1,6 @@
+# Los scripts de Bash deben conservar finales de línea LF para funcionar en Linux/macOS.
+*.sh   text eol=lf
+# Los scripts de PowerShell usan CRLF (Windows).
+*.ps1  text eol=crlf
+# Imágenes: archivos binarios.
+*.png  binary

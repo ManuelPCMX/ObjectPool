@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="2342" viewBox="0 0 1080 2342">
+  <!-- Infografía: definición conceptual del patrón Object Pool -->
+  <defs>
+    <linearGradient id="fondoCabecera" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset="1" stop-color="#06B6D4"/></linearGradient>
+    <linearGradient id="fondoVisual" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#DBEAFE"/></linearGradient>
+    <filter id="sombra" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="6" stdDeviation="8" flood-color="#1E3A8A" flood-opacity=".15"/></filter>
+    <style>
+      text{font-family:'Segoe UI','Segoe UI Emoji',Arial,Helvetica,sans-serif}
+      .titulo{font-weight:800;fill:#fff;letter-spacing:1px}
+      .alias{font-size:32px;fill:#fff;opacity:.95}
+      .chip{font-size:16px;font-weight:600;fill:#fff}
+      .seccion{font-size:24px;font-weight:800;fill:#1E3A8A;letter-spacing:1px}
+      .def{font-size:23px;fill:#1f2937}
+      .defb{font-size:23px;fill:#1D4ED8;font-weight:800}
+      .ana{font-size:19px;fill:#1E3A8A;font-style:italic}
+      .cap{font-size:17px;fill:#374151;text-anchor:middle}
+      .capb{font-size:18px;font-weight:700;text-anchor:middle}
+      .paso{font-size:16.5px;font-weight:700;fill:#1f2937;text-anchor:middle}
+      .uso{font-size:16px;fill:#1f2937}
+      .lista{font-size:17.5px;fill:#1f2937}
+      .code{font-family:Consolas,'Courier New',monospace;font-size:16px}
+      .et{font-size:14px;font-weight:700}
+      .mono{font-family:Consolas,'Courier New',monospace;font-size:13px}
+      .pie{font-size:15px;fill:#6B7280;text-anchor:middle}
+    </style>
+  </defs>
+  <rect width="1080" height="2342" fill="#F5F9FF"/>
+  <!-- CABECERA -->
+  <rect width="1080" height="300" fill="url(#fondoCabecera)"/>
+  <circle cx="1000" cy="40" r="120" fill="#fff" opacity=".08"/><circle cx="900" cy="290" r="80" fill="#fff" opacity=".08"/>
+  <polygon points="60.0,36.0 62.7,43.3 70.0,46.0 62.7,48.7 60.0,56.0 57.3,48.7 50.0,46.0 57.3,43.3" fill="#fff" opacity="0.45"/><polygon points="270.0,260.0 272.1,265.9 278.0,268.0 272.1,270.1 270.0,276.0 267.9,270.1 262.0,268.0 267.9,265.9" fill="#fff" opacity="0.4"/><polygon points="1030.0,256.0 1033.2,264.8 1042.0,268.0 1033.2,271.2 1030.0,280.0 1026.8,271.2 1018.0,268.0 1026.8,264.8" fill="#fff" opacity="0.5"/><polygon points="980.0,229.0 981.9,234.1 987.0,236.0 981.9,237.9 980.0,243.0 978.1,237.9 973.0,236.0 978.1,234.1" fill="#fff" opacity="0.4"/>
+  <circle cx="170" cy="150" r="104" fill="#fff" opacity=".2"/><circle cx="170" cy="150" r="86" fill="#fff"/>
+  <text x="170" y="184.56" font-size="96" text-anchor="middle">👻</text>
+  <text x="300" y="130" class="titulo" style="font-size:58px;">OBJECT POOL</text>
+  <text x="300" y="186" class="alias">Reserva de objetos</text>
+  <rect x="302" y="214" width="228" height="38" rx="19" fill="#fff" fill-opacity=".22"/><text x="320" y="239" class="chip">♻️ Patrón creacional</text>
+  <rect x="544" y="214" width="292.4" height="38" rx="19" fill="#fff" fill-opacity=".22"/><text x="562" y="239" class="chip">🎮 Game Programming Patterns</text>
+  <circle cx="1014" cy="56" r="28" fill="#fff" opacity=".2"/><text x="1014" y="68.24" font-size="34" text-anchor="middle">⛔</text>
+  <circle cx="948" cy="56" r="28" fill="#fff" opacity=".2"/><text x="948" y="68.24" font-size="34" text-anchor="middle">♻️</text>
+  <circle cx="882" cy="56" r="28" fill="#fff" opacity=".2"/><text x="882" y="68.24" font-size="34" text-anchor="middle">🧙</text>
+  <!-- ¿QUÉ ES? -->
+  <g filter="url(#sombra)"><rect x="40" y="330" width="1000" height="170" rx="24" fill="#fff"/></g>
+  <circle cx="125" cy="415" r="52" fill="#DBEAFE"/><text x="125" y="434.44" font-size="54" text-anchor="middle">💡</text>
+  <text x="205" y="382" class="seccion">¿QUÉ ES?</text>
+  <text x="205" y="424" class="def">Una <tspan class="defb">RESERVA</tspan> guarda objetos costosos ya creados: los <tspan class="defb">presta</tspan>,</text>
+  <text x="205" y="458" class="def">los recibe de vuelta y los <tspan class="defb">reutiliza</tspan> en lugar de crear otros.</text>
+  <!-- ANALOGÍA -->
+  <rect x="40" y="522" width="1000" height="84" rx="20" fill="#DBEAFE"/>
+  <text x="92" y="579.84" font-size="44" text-anchor="middle">🚲</text><text x="140" y="560" class="ana">Como las bicicletas compartidas de la ciudad: tomas una, la usas y la devuelves</text><text x="140" y="586" class="ana">para la siguiente persona. Si no queda ninguna, toca esperar.</text>
+  <!-- PROBLEMA vs SOLUCIÓN -->
+  <text x="540" y="664" class="seccion" style="text-anchor:middle;">EL PROBLEMA   ➜   LA SOLUCIÓN</text>
+  <g filter="url(#sombra)"><rect x="40" y="690" width="480" height="250" rx="24" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="2"/><rect x="560" y="690" width="480" height="250" rx="24" fill="#F0FDF4" stroke="#86EFAC" stroke-width="2"/></g>
+  <text x="280" y="728" class="capb" style="fill:#B91C1C;">❌ Crear y destruir sin parar</text>
+  <rect x="80" y="750" width="400" height="114" rx="14" fill="#fff" stroke="#FECACA" stroke-width="2"/>
+  <text x="126" y="823.56" font-size="46" text-anchor="middle">💸</text><text x="310" y="786" class="et" style="fill:#7F1D1D;text-anchor:middle;font-size:15px;">Cada mago invoca el suyo</text>
+  <rect x="170" y="800" width="290" height="44" rx="10" fill="#FEE2E2"/><text x="315" y="827" class="mono" style="fill:#7F1D1D;text-anchor:middle;font-size:13px;">new EspirituGuardian() // ritual</text>
+  <text x="280" y="898" class="cap">Cada invocación cuesta tiempo y recursos</text><text x="280" y="921" class="cap">y no hay límite de espíritus 😓</text>
+  <circle cx="540" cy="815" r="30" fill="#1D4ED8"/><text x="540" y="826" style="fill:#fff;text-anchor:middle;font-size:30px;font-weight:700;">➜</text>
+  <text x="800" y="728" class="capb" style="fill:#15803D;">✅ Prestar, devolver y reutilizar</text>
+  <rect x="580" y="750" width="138.667" height="120" rx="14" fill="#fff" stroke="#93C5FD" stroke-width="2"/><text x="649.333" y="803.84" font-size="44" text-anchor="middle">🤲</text><text x="649.333" y="834" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:14.5px;">adquirir()</text><text x="649.333" y="856" class="mono" style="fill:#15803D;text-anchor:middle;font-size:12.5px;">uso exclusivo</text>
+  <rect x="730.667" y="750" width="138.667" height="120" rx="14" fill="#fff" stroke="#93C5FD" stroke-width="2"/><text x="800" y="803.84" font-size="44" text-anchor="middle">↩️</text><text x="800" y="834" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:14.5px;">devolver()</text><text x="800" y="856" class="mono" style="fill:#15803D;text-anchor:middle;font-size:12.5px;">queda libre</text>
+  <rect x="881.333" y="750" width="138.667" height="120" rx="14" fill="#fff" stroke="#93C5FD" stroke-width="2"/><text x="950.667" y="803.84" font-size="44" text-anchor="middle">♻️</text><text x="950.667" y="834" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:14.5px;">reutilizar</text><text x="950.667" y="856" class="mono" style="fill:#15803D;text-anchor:middle;font-size:12.5px;">sin crear otro</text>
+  <text x="800" y="912" class="cap">Pocos objetos atienden muchas peticiones 😄</text>
+  <!-- ASÍ SE VE (ilustración propia del patrón) -->
+  <text x="540" y="1000" class="seccion" style="text-anchor:middle;">ASÍ SE VE: UNA RESERVA CON CAPACIDAD 2</text>
+  <g filter="url(#sombra)"><rect x="40" y="1024" width="1000" height="260" rx="24" fill="url(#fondoVisual)" stroke="#93C5FD" stroke-width="2"/></g>
+  <g transform="translate(40 1024)"><rect x="16" y="14" width="224" height="232" rx="16" fill="#fff" stroke="#93C5FD" stroke-width="2"/><rect x="28" y="24" width="200" height="30" rx="15" fill="#1D4ED8"/><text x="128" y="44.04" class="et" style="fill:#fff;text-anchor:middle;font-size:14px;font-weight:700;">1 · ADQUIRIR</text><circle cx="78" cy="104" r="34" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3.5"/><text x="78" y="117.68" font-size="38" text-anchor="middle">👻</text><text x="78" y="158" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:12px;">#1 · Aldric</text><circle cx="178" cy="104" r="34" fill="#F9FAFB" stroke="#9CA3AF" stroke-width="2.5" stroke-dasharray="6 5"/><text x="178" y="114" style="fill:#9CA3AF;text-anchor:middle;font-size:30px;font-weight:700;">+</text><text x="178" y="158" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:12px;">#2 · sin invocar</text><text x="128" y="196" class="et" style="fill:#374151;text-anchor:middle;font-size:13px;">Se invoca al pedirlo</text><text x="128" y="216" class="et" style="fill:#374151;text-anchor:middle;font-size:13px;font-weight:700;">(ritual costoso)</text><text x="250" y="116" style="fill:#1D4ED8;text-anchor:middle;font-size:24px;font-weight:700;">➜</text><rect x="260" y="14" width="224" height="232" rx="16" fill="#fff" stroke="#FCA5A5" stroke-width="2"/><rect x="272" y="24" width="200" height="30" rx="15" fill="#DC2626"/><text x="372" y="44.04" class="et" style="fill:#fff;text-anchor:middle;font-size:14px;font-weight:700;">2 · AGOTADA</text><circle cx="322" cy="104" r="34" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3.5"/><text x="322" y="117.68" font-size="38" text-anchor="middle">👻</text><text x="322" y="158" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:12px;">#1 · Aldric</text><circle cx="422" cy="104" r="34" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3.5"/><text x="422" y="117.68" font-size="38" text-anchor="middle">👻</text><text x="422" y="158" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:12px;">#2 · Morwen</text><text x="372" y="113.36" font-size="26" text-anchor="middle">⛔</text><text x="372" y="196" class="et" style="fill:#374151;text-anchor:middle;font-size:13px;">Thalia pide un espíritu:</text><text x="372" y="216" class="mono" style="fill:#B91C1C;text-anchor:middle;font-size:12.5px;font-weight:700;">ReservaAgotadaException</text><text x="494" y="116" style="fill:#1D4ED8;text-anchor:middle;font-size:24px;font-weight:700;">➜</text><rect x="504" y="14" width="224" height="232" rx="16" fill="#fff" stroke="#93C5FD" stroke-width="2"/><rect x="516" y="24" width="200" height="30" rx="15" fill="#1D4ED8"/><text x="616" y="44.04" class="et" style="fill:#fff;text-anchor:middle;font-size:14px;font-weight:700;">3 · DEVOLVER</text><circle cx="566" cy="104" r="34" fill="#F0FDF4" stroke="#22C55E" stroke-width="3" stroke-dasharray="6 5"/><text x="566" y="117.68" font-size="38" text-anchor="middle" opacity=".45">👻</text><text x="566" y="158" class="et" style="fill:#15803D;text-anchor:middle;font-size:12px;">#1 · libre</text><circle cx="666" cy="104" r="34" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3.5"/><text x="666" y="117.68" font-size="38" text-anchor="middle">👻</text><text x="666" y="158" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:12px;">#2 · Morwen</text><text x="616" y="196" class="et" style="fill:#374151;text-anchor:middle;font-size:13px;">Aldric lo devuelve</text><text x="616" y="216" class="et" style="fill:#374151;text-anchor:middle;font-size:13px;font-weight:700;">y se limpia su estado</text><text x="738" y="116" style="fill:#1D4ED8;text-anchor:middle;font-size:24px;font-weight:700;">➜</text><rect x="748" y="14" width="224" height="232" rx="16" fill="#fff" stroke="#93C5FD" stroke-width="2"/><rect x="760" y="24" width="200" height="30" rx="15" fill="#1D4ED8"/><text x="860" y="44.04" class="et" style="fill:#fff;text-anchor:middle;font-size:14px;font-weight:700;">4 · REUTILIZAR</text><circle cx="810" cy="104" r="34" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3.5"/><text x="810" y="117.68" font-size="38" text-anchor="middle">👻</text><circle cx="836" cy="78" r="14" fill="#fff" stroke="#22C55E" stroke-width="2"/><text x="836" y="84.12" font-size="17" text-anchor="middle">♻️</text><text x="810" y="158" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:12px;">#1 · Thalia</text><circle cx="910" cy="104" r="34" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="3.5"/><text x="910" y="117.68" font-size="38" text-anchor="middle">👻</text><text x="910" y="158" class="et" style="fill:#1E3A8A;text-anchor:middle;font-size:12px;">#2 · Morwen</text><text x="860" y="196" class="et" style="fill:#374151;text-anchor:middle;font-size:13px;">El mismo objeto,</text><text x="860" y="216" class="et" style="fill:#374151;text-anchor:middle;font-size:13px;font-weight:700;">sin otro ritual</text></g>
+  <!-- ¿CÓMO FUNCIONA? -->
+  <text x="540" y="1344" class="seccion" style="text-anchor:middle;">¿CÓMO FUNCIONA?</text>
+  <circle cx="165" cy="1434" r="60" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4"/><text x="165" y="1452.72" font-size="52" text-anchor="middle">🏛️</text>
+  <circle cx="210" cy="1384" r="17" fill="#1D4ED8"/><text x="210" y="1390" style="fill:#fff;text-anchor:middle;font-size:17px;font-weight:800;">1</text>
+  <text x="285" y="1446" style="fill:#93C5FD;text-anchor:middle;font-size:34px;">➜</text>
+  <text x="165" y="1524" class="paso">Reserva con</text><text x="165" y="1546" class="paso">capacidad máxima</text>
+  <circle cx="405" cy="1434" r="60" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4"/><text x="405" y="1452.72" font-size="52" text-anchor="middle">🤲</text>
+  <circle cx="450" cy="1384" r="17" fill="#1D4ED8"/><text x="450" y="1390" style="fill:#fff;text-anchor:middle;font-size:17px;font-weight:800;">2</text>
+  <text x="525" y="1446" style="fill:#93C5FD;text-anchor:middle;font-size:34px;">➜</text>
+  <text x="405" y="1524" class="paso">adquirir(): uno libre</text><text x="405" y="1546" class="paso">o se crea uno nuevo</text>
+  <circle cx="645" cy="1434" r="60" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4"/><text x="645" y="1452.72" font-size="52" text-anchor="middle">🛡️</text>
+  <circle cx="690" cy="1384" r="17" fill="#1D4ED8"/><text x="690" y="1390" style="fill:#fff;text-anchor:middle;font-size:17px;font-weight:800;">3</text>
+  <text x="765" y="1446" style="fill:#93C5FD;text-anchor:middle;font-size:34px;">➜</text>
+  <text x="645" y="1524" class="paso">El consumidor lo</text><text x="645" y="1546" class="paso">usa en exclusiva</text>
+  <circle cx="885" cy="1434" r="60" fill="#DBEAFE" stroke="#1D4ED8" stroke-width="4"/><text x="885" y="1452.72" font-size="52" text-anchor="middle">↩️</text>
+  <circle cx="930" cy="1384" r="17" fill="#1D4ED8"/><text x="930" y="1390" style="fill:#fff;text-anchor:middle;font-size:17px;font-weight:800;">4</text>
+  <text x="885" y="1524" class="paso">devolver(): se limpia</text><text x="885" y="1546" class="paso">y queda disponible</text>
+  <!-- ÚSALO CUANDO -->
+  <text x="540" y="1614" class="seccion" style="text-anchor:middle;">ÚSALO CUANDO…</text>
+  <g filter="url(#sombra)"><rect x="40" y="1634" width="320" height="110" rx="20" fill="#fff"/><rect x="380" y="1634" width="320" height="110" rx="20" fill="#fff"/><rect x="720" y="1634" width="320" height="110" rx="20" fill="#fff"/></g>
+  <circle cx="92" cy="1689" r="32" fill="#DBEAFE"/><text x="92" y="1701.96" font-size="36" text-anchor="middle">💰</text><text x="140" y="1682" class="uso">Crear el objeto</text><text x="140" y="1704" class="uso">es costoso</text>
+  <circle cx="432" cy="1689" r="32" fill="#DBEAFE"/><text x="432" y="1701.96" font-size="36" text-anchor="middle">🔁</text><text x="480" y="1682" class="uso">Se usa poco tiempo</text><text x="480" y="1704" class="uso">y muchas veces</text>
+  <circle cx="772" cy="1689" r="32" fill="#DBEAFE"/><text x="772" y="1701.96" font-size="36" text-anchor="middle">🚧</text><text x="820" y="1682" class="uso">Hay que limitar</text><text x="820" y="1704" class="uso">cuántos existen</text>
+  <!-- VENTAJAS / LIMITACIONES -->
+  <g filter="url(#sombra)"><rect x="40" y="1774" width="490" height="210" rx="24" fill="#fff"/><rect x="550" y="1774" width="490" height="210" rx="24" fill="#fff"/></g>
+  <rect x="40" y="1774" width="490" height="56" rx="24" fill="#DCFCE7"/><rect x="40" y="1804" width="490" height="26" fill="#DCFCE7"/>
+  <rect x="550" y="1774" width="490" height="56" rx="24" fill="#FEE2E2"/><rect x="550" y="1804" width="490" height="26" fill="#FEE2E2"/>
+  <text x="70" y="1811" style="fill:#15803D;font-size:22px;font-weight:800;">👍 VENTAJAS</text><text x="580" y="1811" style="fill:#B91C1C;font-size:22px;font-weight:800;">👎 LIMITACIONES</text>
+  <text x="70" y="1864" class="lista">✅ Ahorra el costo de crear cada vez</text>
+  <text x="70" y="1896" class="lista">✅ Limita cuántos recursos existen</text>
+  <text x="70" y="1928" class="lista">✅ Menos trabajo para la memoria</text>
+  <text x="70" y="1960" class="lista">✅ Rendimiento más predecible</text>
+  <text x="580" y="1864" class="lista">⚠️ Hay que devolver siempre el recurso</text>
+  <text x="580" y="1896" class="lista">⚠️ El estado debe limpiarse al devolver</text>
+  <text x="580" y="1928" class="lista">⚠️ Hay que definir qué pasa al agotarse</text>
+  <text x="580" y="1960" class="lista">⚠️ Con hilos necesita sincronización</text>
+  <!-- EN EL RPG -->
+  <text x="540" y="2044" class="seccion" style="text-anchor:middle;">⚔️ EN NUESTRO RPG</text>
+  <g filter="url(#sombra)"><rect x="40" y="2064" width="1000" height="198" rx="20" fill="#0B1E44"/></g>
+  <circle cx="72" cy="2090" r="7" fill="#F87171"/><circle cx="94" cy="2090" r="7" fill="#FBBF24"/><circle cx="116" cy="2090" r="7" fill="#34D399"/>
+  <text x="984" y="2104.8" font-size="30" text-anchor="middle">👻</text>
+  <text x="70" y="2136" class="code" xml:space="preserve"><tspan fill="#93C5FD">ReservaDeEspiritus </tspan><tspan fill="#E5E7EB">reserva = </tspan><tspan fill="#FDE68A">new</tspan><tspan fill="#E5E7EB"> ReservaDeEspiritus(2);</tspan><tspan fill="#9CA3AF">     // capacidad máxima</tspan></text>
+  <text x="70" y="2170" class="code" xml:space="preserve"><tspan fill="#93C5FD">EspirituGuardian </tspan><tspan fill="#E5E7EB">espiritu = reserva.</tspan><tspan fill="#FDE68A">adquirir</tspan><tspan fill="#E5E7EB">("Aldric");</tspan><tspan fill="#9CA3AF">     // uso exclusivo</tspan></text>
+  <text x="70" y="2204" class="code" xml:space="preserve"><tspan fill="#E5E7EB">espiritu.</tspan><tspan fill="#FDE68A">proteger</tspan><tspan fill="#E5E7EB">("Sir Arturo");</tspan></text>
+  <text x="70" y="2238" class="code" xml:space="preserve"><tspan fill="#E5E7EB">reserva.</tspan><tspan fill="#FDE68A">devolver</tspan><tspan fill="#E5E7EB">(espiritu);</tspan><tspan fill="#9CA3AF">                                  // libre para reutilizar ♻️</tspan></text>
+  <text x="540" y="2310" class="pie">⚔️ Reino de Patrones · Patrón Object Pool</text>
+</svg>

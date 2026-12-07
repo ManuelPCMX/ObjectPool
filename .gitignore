@@ -1,0 +1,10 @@
+# Archivos compilados (se generan con scripts/compilar)
+bin/
+*.class
+
+# Configuración local del editor y del sistema
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
